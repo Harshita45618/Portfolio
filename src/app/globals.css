@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --border-subtle: rgba(9, 9, 11, 0.1);
+  --accent-violet: #7c3aed;
+  --accent-cyan: #0891b2;
+}
+
+.dark {
+  --bg-primary: #09090b;
+  --bg-elevated: #111114;
+  --bg-muted: #18181b;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #06b6d4;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Subtle architectural grid for hero background */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(120, 120, 140, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 120, 140, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+.accent-gradient-text {
+  background-image: linear-gradient(120deg, var(--accent-violet), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-gradient-bg {
+  background-image: linear-gradient(120deg, var(--accent-violet), var(--accent-cyan));
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
